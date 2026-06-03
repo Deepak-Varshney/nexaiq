@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
+    "@dicebear/collection": "^9.4.2",
+    "@dicebear/core": "^9.4.2",
     "@hookform/resolvers": "^5.2.2",
     "@neondatabase/serverless": "^1.1.0",
     "@tanstack/react-query": "^5.100.11",
@@ -28,6 +30,7 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "embla-carousel-react": "^8.6.0",
+    "humanize-duration": "^3.33.2",
     "input-otp": "^1.4.2",
     "lucide-react": "^1.16.0",
     "nanoid": "^5.1.11",
@@ -51,6 +54,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/humanize-duration": "^3.27.4",
     "@types/node": "^20",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",

@@ -14,7 +14,7 @@ import { OctagonAlertIcon } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useState } from "react"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { GeneratedAvatar } from "@/components/generated-avatar"
 import { toast } from "sonner"
 
 interface AgentFormProps {
@@ -87,16 +87,16 @@ export const AgentForm = ({
 
     // Get a 2-letter fallback name from the form values or initials
     const agentName = form.watch("name")
-    const avatarFallback = agentName ? agentName.substring(0, 2).toUpperCase() : "AG"
 
     return (
         <form id="agent-form" className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
             <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-4">
-                    <Avatar className="h-16 w-16">
-                        <AvatarImage src="" alt={agentName || "Agent Avatar"} />
-                        <AvatarFallback>{avatarFallback}</AvatarFallback>
-                    </Avatar>
+                    <GeneratedAvatar 
+                        seed={agentName || "AG"} 
+                        variant="botttsNeutral" 
+                        className="h-16 w-16" 
+                    />
                     <div>
                         <p className="text-sm font-medium text-muted-foreground">Agent Avatar</p>
                     </div>

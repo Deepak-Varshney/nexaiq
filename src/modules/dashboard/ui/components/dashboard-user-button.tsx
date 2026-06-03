@@ -19,6 +19,7 @@ import {
     AvatarFallback,
     AvatarImage,
 } from "@/components/ui/avatar";
+import { GeneratedAvatar } from "@/components/generated-avatar";
 
 import { useRouter } from "next/navigation";
 import { ChevronDownIcon, CreditCardIcon, LogOutIcon } from "lucide-react";
@@ -32,12 +33,7 @@ export const DashboardUserButton = () => {
     if (isPending || !data?.user) {
         return null;
     }
-    const initials = data.user.name
-        ?.split(" ")
-        .map((part) => part[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase() || "U";
+
     if (isMobile) {
         return (
             <Drawer>
@@ -49,15 +45,20 @@ export const DashboardUserButton = () => {
                         className="w-full justify-start h-auto p-3 rounded-lg"
                     >
                         <div className="flex items-center gap-3 w-full overflow-hidden">
-                            <Avatar className="h-10 w-10 shrink-0">
-                                <AvatarImage
-                                    src={data.user.image || ""}
-                                    alt={data.user.name}
+                            {data.user.image ? (
+                                <Avatar className="h-10 w-10 shrink-0">
+                                    <AvatarImage
+                                        src={data.user.image}
+                                        alt={data.user.name}
+                                    />
+                                </Avatar>
+                            ) : (
+                                <GeneratedAvatar 
+                                    seed={data.user.name || "U"} 
+                                    variant="initials" 
+                                    className="h-10 w-10 shrink-0" 
                                 />
-                                <AvatarFallback>
-                                    {initials}
-                                </AvatarFallback>
-                            </Avatar>
+                            )}
 
                             <div className="flex flex-col items-start overflow-hidden">
                                 <span className="truncate text-sm font-medium">
@@ -114,15 +115,20 @@ export const DashboardUserButton = () => {
                     className="w-full justify-start h-auto p-3 rounded-lg"
                 >
                     <div className="flex items-center gap-3 w-full overflow-hidden">
-                        <Avatar className="h-10 w-10 shrink-0">
-                            <AvatarImage
-                                src={data.user.image || ""}
-                                alt={data.user.name}
+                        {data.user.image ? (
+                            <Avatar className="h-10 w-10 shrink-0">
+                                <AvatarImage
+                                    src={data.user.image}
+                                    alt={data.user.name}
+                                />
+                            </Avatar>
+                        ) : (
+                            <GeneratedAvatar 
+                                seed={data.user.name || "U"} 
+                                variant="initials" 
+                                className="h-10 w-10 shrink-0" 
                             />
-                            <AvatarFallback>
-                                {initials}
-                            </AvatarFallback>
-                        </Avatar>
+                        )}
 
                         <div className="flex flex-col items-start overflow-hidden">
                             <span className="truncate text-sm font-medium">

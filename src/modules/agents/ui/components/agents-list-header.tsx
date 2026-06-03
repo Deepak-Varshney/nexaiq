@@ -6,6 +6,8 @@ import { NewAgentDialog } from "./agent-dialog"
 import { useEffect, useState } from "react"
 import { useAgentFilters } from "../../hooks/use-agents-filters"
 import { AgentsSearchFilter } from "./agents-search-filter"
+import { DEFAULT_PAGE } from "@/constants"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 
 export const AgentsListHeader = () => {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -15,7 +17,7 @@ export const AgentsListHeader = () => {
     const onClearFilters = () => {
         setFilters({
             search: "",
-            page: 1
+            page: DEFAULT_PAGE
         });
     }
     useEffect(() => {
@@ -46,15 +48,18 @@ export const AgentsListHeader = () => {
                         <span className="text-xs text-text ml-2">(Alt + N)</span>
                     </Button>
                 </div>
-                <div className="flex items-center gap-x-2 p-1">
-                    <AgentsSearchFilter />
-                    {
-                        isAnyFilterModified && <Button onClick={onClearFilters}>
-                            <XCircleIcon/>
-                            Clear
-                        </Button>
-                    }
-                </div>
+                <ScrollArea>
+                    <div className="flex items-center gap-x-2 p-1">
+                        <AgentsSearchFilter />
+                        {isAnyFilterModified && (
+                            <Button variant="outline" size="sm" onClick={onClearFilters}>
+                                <XCircleIcon />
+                                Clear
+                            </Button>
+                        )}
+                    </div>
+                    <ScrollBar orientation="horizontal" />
+                </ScrollArea>
             </div>
         </>
     )

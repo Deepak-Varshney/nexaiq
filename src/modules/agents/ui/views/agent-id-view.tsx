@@ -50,7 +50,7 @@
 import { useTRPC } from "@/trpc/client";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { AgentIdViewHeader } from "./agent-id-view-hearder";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { GeneratedAvatar } from "@/components/generated-avatar";
 import { Badge } from "@/components/ui/badge";
 import { VideoIcon, ShieldAlert, Cpu } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -67,7 +67,6 @@ export const AgentIdView = ({ agentId }: Props) => {
     const trpc = useTRPC();
     const { data } = useSuspenseQuery(trpc.agents.getone.queryOptions({ id: agentId }));
     const queryClient = useQueryClient()
-    const avatarFallback = data.name ? data.name.substring(0, 2).toUpperCase() : "AG";
     const router = useRouter();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -117,12 +116,11 @@ export const AgentIdView = ({ agentId }: Props) => {
                         <div className="flex flex-col items-center gap-y-4 w-full">
                             <div className="relative group">
                                 <div className="absolute inset-0 bg-primary/10 rounded-full blur-md group-hover:blur-lg transition-all duration-300" />
-                                <Avatar className="h-24 w-24 border-4 border-background shadow-md relative z-10">
-                                    <AvatarImage src="" alt={data.name || "Agent Avatar"} />
-                                    <AvatarFallback className="bg-muted text-muted-foreground font-bold text-xl tracking-wider">
-                                        {avatarFallback}
-                                    </AvatarFallback>
-                                </Avatar>
+                                <GeneratedAvatar 
+                                    seed={data.name || "AG"} 
+                                    variant="botttsNeutral" 
+                                    className="h-24 w-24 border-4 border-background shadow-md relative z-10" 
+                                />
                             </div>
 
                             <div className="space-y-1">

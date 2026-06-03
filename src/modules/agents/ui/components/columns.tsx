@@ -78,8 +78,8 @@
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
-import { AgentGetOne } from "../../types"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { AgentGetOne, AgentsGetMany } from "../../types"
+import { GeneratedAvatar } from "@/components/generated-avatar"
 import { CornerDownRightIcon, PencilIcon, Trash2Icon, VideoIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -87,19 +87,19 @@ import { EditAgentDialog } from "./agent-dialog"
 import { useState } from "react"
 
 
-export const columns: ColumnDef<AgentGetOne>[] = [
+export const columns: ColumnDef<AgentsGetMany[number]>[] = [
   {
     accessorKey: "name",
     header: "Agent Name",
     cell: ({ row }) => {
-      const avatarFallback = row.original.name ? row.original.name.substring(0, 2).toUpperCase() : "AG"
       return (
         < div className="flex flex-col gap-y-1" >
           <div className="flex items-center gap-x-2">
-            <Avatar className="h-10 w-10">
-              <AvatarImage src="" alt={row.original.name || "Agent Avatar"} />
-              <AvatarFallback>{avatarFallback}</AvatarFallback>
-            </Avatar>
+            <GeneratedAvatar 
+              seed={row.original.name || "AG"} 
+              variant="botttsNeutral" 
+              className="h-10 w-10" 
+            />
             <span className="font-semibold capitalize">{row.original.name}</span>
           </div>
           <div className="flex items-center gap-x-1.5">
