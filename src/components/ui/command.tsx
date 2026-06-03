@@ -84,11 +84,14 @@ function CommandResponsiveDialog({
   showCloseButton = false,
   open,
   onOpenChange,
+  shouldFilter = true,
+  ...props
 }: {
   title?: string
   description?: string
   children: React.ReactNode
   className?: string
+  shouldFilter: boolean
   showCloseButton?: boolean
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -115,7 +118,7 @@ function CommandResponsiveDialog({
             <DrawerDescription>{description}</DrawerDescription>
           </DrawerHeader>
 
-          <Command className="rounded-t-xl bg-popover">
+          <Command shouldFilter={shouldFilter} className="rounded-t-xl bg-popover">
             {children}
           </Command>
         </DrawerContent>
@@ -137,7 +140,7 @@ function CommandResponsiveDialog({
         )}
         showCloseButton={showCloseButton}
       >
-        <Command>
+        <Command shouldFilter={shouldFilter}>
           {children}
         </Command>
       </DialogContent>

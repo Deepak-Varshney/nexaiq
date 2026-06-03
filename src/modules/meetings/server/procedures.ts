@@ -1,15 +1,15 @@
 import { db } from "@/db";
-import { meetings, user } from "@/db/schema";
+import { meetings } from "@/db/schema";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { and, count, desc, eq, getTableColumns, ilike, sql } from "drizzle-orm";
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, MIN_PAGE_SIZE } from "@/constants";
+import { meetingInsertSchema, meetingupdateSchema } from "../schemas";
 
 export const meetingsRouter = createTRPCRouter({
     getone: protectedProcedure.input(z.object({ id: z.string() })).query(async ({ input, ctx }) => {
-        //TODO CHANGE TO ACTUAL 
-        const [existingMeeting] = await db.select({ ...getTableColumns(meetings)}).from(meetings).where(and(eq(meetings.id, input.id), eq(meetings.userId, ctx.auth.user.id)))
+        const [existingMeeting] = await db.select({ ...getTableColumns(meetings) }).from(meetings).where(and(eq(meetings.id, input.id), eq(meetings.userId, ctx.auth.user.id)))
         if (!existingMeeting) {
             throw new TRPCError({ code: "NOT_FOUND", message: "Meeting Not Found" })
         }
@@ -21,15 +21,15 @@ export const meetingsRouter = createTRPCRouter({
         search: z.string().nullish()
     })).query(async ({ input, ctx }) => {
         const { search, page, pageSize } = input;
-        const data = await db.select({ ...getTableColumns(meetings)}).from(meetings).where(
+        const data = await db.select({ ...getTableColumns(meetings) }).from(meetings).where(
             and(
                 eq(meetings.userId, ctx.auth.user.id),
                 search ? ilike(meetings.name, `%${search}%`) : undefined,
             )
         )
-        .orderBy(desc(meetings.createdAt), desc(meetings.id))
-        .limit(pageSize)
-        .offset((page - 1) * pageSize)
+            .orderBy(desc(meetings.createdAt), desc(meetings.id))
+            .limit(pageSize)
+            .offset((page - 1) * pageSize)
         const [total] = await db.select({ count: count() })
             .from(meetings)
             .where(
@@ -46,5 +46,39 @@ export const meetingsRouter = createTRPCRouter({
             totalPages
         };
     }),
+    create: protectedProcedure.input(meetingInsertSchema).mutation(async ({ input, ctx }) => {
+        const [createdmeeting] = await db.insert(meetings).values({
+            ...input,
+            userId: ctx.auth.user.id
+        }).returning();
+        // TODO: create stream call, upsert stream users
+        return createdmeeting
+    }),
+    update: protectedProcedure
+        .input(meetingupdateSchema)
+        .mutation(async ({ input, ctx }) => {
+            const { id, ...updateData } = input;
+
+            // Check karein ki kya ye agent sach me is logged-in user ka hai
+            const [existingMeeting] = await db
+                .select()
+                .from(meetings)
+                .where(and(eq(meetings.id, id), eq(meetings.userId, ctx.auth.user.id)));
+
+            if (!existingMeeting) {
+                throw new TRPCError({
+                    code: "NOT_FOUND",
+                    message: "Meeting not found or you don't have permission to edit it."
+                });
+            }
+
+            // Perform Update
+            const [updatedMeeting] = await db
+                .update(meetings)
+                .set(updateData)
+                .where(and(eq(meetings.id, id), eq(meetings.userId, ctx.auth.user.id)))
+                .returning();
+            return updatedMeeting;
+        }),
 });
 
